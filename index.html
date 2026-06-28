@@ -3,186 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spyrob Neural Watch OS — Full Edition</title>
+<title>Spyrob Neural Watch OS — Ultimate Edition</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--accent:#7c3aed;--rose:#f43f5e;--cyan:#06b6d4;}
-*{box-sizing:border-box;}
-body{
-  font-family:'Inter',sans-serif;
-  background:radial-gradient(ellipse at 55% 0%,#1a0d3c 0%,#060618 60%,#000 100%);
-  color:#fff;margin:0;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;min-height:100vh;gap:0;
+:root {
+  --accent: #7c3aed;
+  --rose: #f43f5e;
+  --cyan: #06b6d4;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(ellipse at 55% 0%, #1a0d3c 0%, #060618 60%, #000 100%);
+  color: #fff;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 0;
 }
 
 /* ── PHONE ── */
-.phone-mockup{
-  width:340px;height:700px;background:#f8fafc;
-  border-radius:44px;box-shadow:0 0 0 10px #1e1b4b,0 30px 60px rgba(0,0,0,.65);
-  position:relative;overflow:hidden;display:flex;flex-direction:column;
-  color:#0f172a;flex-shrink:0;
+.phone-mockup {
+  width: 340px; height: 700px;
+  background: #f8fafc;
+  border-radius: 44px; box-shadow: 0 0 0 10px #1e1b4b, 0 30px 60px rgba(0,0,0,0.65);
+  position: relative; overflow: hidden; display: flex;
+  flex-direction: column;
+  color: #0f172a; flex-shrink: 0;
+  transition: background-color 0.3s ease;
 }
-.phone-notch{
-  position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:130px;height:26px;background:#0f172a;
-  border-radius:0 0 18px 18px;z-index:100;
+.phone-notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 130px;
+  height: 26px; background: #0f172a;
+  border-radius: 0 0 18px 18px; z-index: 100;
 }
-.mode-strip{display:flex;background:#e2e8f0;border-radius:14px;padding:3px;margin:0 14px 10px;}
-.mode-tab{
-  flex:1;padding:6px 3px;border-radius:10px;border:none;
-  font-size:10.5px;font-weight:700;cursor:pointer;transition:all .2s;
-  background:transparent;color:#64748b;
-}
-.mode-tab.active{background:#fff;color:#1e1b4b;box-shadow:0 2px 6px rgba(0,0,0,.12);}
-.phone-card{
-  background:#fff;border-radius:22px;padding:14px;
-  border:1px solid #f1f5f9;box-shadow:0 1px 4px rgba(0,0,0,.05);
-}
-.phone-card h3{font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#94a3b8;margin:0 0 9px;}
-.phone-panel{display:none;}
-.phone-panel.active{display:block;}
-.health-bar-outer{background:#f1f5f9;border-radius:99px;height:7px;flex:1;overflow:hidden;}
-.health-bar-inner{height:100%;border-radius:99px;}
-.notif-pill{display:flex;align-items:center;gap:10px;background:#f8fafc;border-radius:13px;padding:9px 11px;border:1px solid #e2e8f0;margin-bottom:7px;}
-.notif-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
-.joy-card{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:19px;padding:13px;cursor:pointer;border:1px solid #c4b5fd;transition:transform .15s;}
-.joy-card:active{transform:scale(.97);}
-.joy-card.cyan{background:linear-gradient(135deg,#cffafe,#a5f3fc);border-color:#67e8f9;}
-.joy-card.rose{background:linear-gradient(135deg,#fce7f3,#fbcfe8);border-color:#f9a8d4;}
-.joy-card.amber{background:linear-gradient(135deg,#fef9c3,#fde68a);border-color:#fcd34d;}
-.mood-badge{display:inline-flex;align-items:center;gap:3px;font-size:.6rem;font-weight:700;padding:3px 7px;border-radius:20px;}
-.feat-badge{display:inline-flex;align-items:center;gap:3px;font-size:.58rem;font-weight:700;padding:2px 6px;border-radius:8px;}
-.vol-slider{-webkit-appearance:none;width:100%;height:4px;border-radius:4px;background:#e2e8f0;outline:none;cursor:pointer;}
-.vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#7c3aed;cursor:pointer;}
-.phone-scroll::-webkit-scrollbar{width:3px;}
-.phone-scroll::-webkit-scrollbar-thumb{background:#e2e8f0;border-radius:3px;}
-.tier-badge-std{background:#dcfce7;color:#166534;}
-.tier-badge-mid{background:#dbeafe;color:#1e40af;}
-.tier-badge-hi{background:#ede9fe;color:#6d28d9;}
+
+/* ── PHONE DARK THEME OVERRIDES ── */
+.phone-mockup.dark { background: #0f172a; color: #f8fafc; box-shadow: 0 0 0 10px #020617, 0 30px 60px rgba(0,0,0,0.8); }
+.phone-mockup.dark .phone-notch { background: #020617 !important; }
+.phone-mockup.dark .bg-white { background: #1e293b !important; border-color: #334155 !important; }
+.phone-mockup.dark .bg-slate-50 { background: #0f172a !important; }
+.phone-mockup.dark .bg-slate-100 { background: #334155 !important; }
+.phone-mockup.dark .border-slate-100 { border-color: #334155 !important; }
+.phone-mockup.dark .text-slate-900, .phone-mockup.dark .text-slate-800, .phone-mockup.dark .text-slate-700 { color: #f8fafc !important; }
+.phone-mockup.dark .text-slate-500, .phone-mockup.dark .text-slate-400 { color: #94a3b8 !important; }
+.phone-mockup.dark .phone-card { background: #1e293b !important; border-color: #334155 !important; box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important; }
+.phone-mockup.dark .mode-strip { background: #020617 !important; border: 1px solid #334155; }
+.phone-mockup.dark .mode-tab { color: #64748b !important; }
+.phone-mockup.dark .mode-tab.active { background: #334155 !important; color: #f8fafc !important; }
+.phone-mockup.dark .notif-pill { background: #1e293b !important; border-color: #334155 !important; }
+.phone-mockup.dark .tier-badge-std { background: #334155 !important; color: #cbd5e1 !important; }
+
+.mode-strip { display: flex; background: #e2e8f0; border-radius: 14px; padding: 3px; margin: 0 14px 10px; transition: background-color 0.3s; }
+.mode-tab { flex: 1; padding: 6px 3px; border-radius: 10px; border: none; font-size: 10px; font-weight: 700; cursor: pointer; transition: all .2s; background: transparent; color: #64748b; }
+.mode-tab.active { background: #fff; color: #1e1b4b; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.phone-card { background: #fff; border-radius: 22px; padding: 14px; border: 1px solid #f1f5f9; box-shadow: 0 1px 4px rgba(0,0,0,.05); margin-bottom: 12px; transition: background-color 0.3s, border-color 0.3s; }
+.phone-card h3 { font-size: 9.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #94a3b8; margin: 0 0 9px; }
+.phone-panel { display: none; }
+.phone-panel.active { display: block; }
+.health-bar-outer { background: #f1f5f9; border-radius: 40px; height: 7px; flex: 1; overflow: hidden; }
+.health-bar-inner { height: 100%; border-radius: 40px; }
+.notif-pill { display: flex; align-items: center; gap: 5px; background: #f8fafc; border-radius: 13px; padding: 9px 11px; border: 1px solid #e2e8f0; margin-bottom: 7px; transition: background-color 0.3s; }
+.notif-icon { width: 30px; height: 30px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+.joy-card { background: linear-gradient(135deg,#ede9fe,#ddd6fe); border-radius: 19px; padding: 13px; cursor: pointer; border: 1px solid #c4b5fd; transition: transform .15s; }
+.joy-card:active { transform: scale(.97); }
+.joy-card.cyan { background: linear-gradient(135deg,#cffafe,#a5f3fc); border-color: #67e8f9; }
+.joy-card.rose { background: linear-gradient(135deg,#fce7f3,#fbcfe8); border-color: #f9a8d4; }
+.joy-card.amber { background: linear-gradient(135deg,#fef9c3,#fde68a); border-color: #fcd34d; }
+.mood-badge { display: inline-flex; align-items: center; gap: 3px; font-size: .6rem; font-weight: 700; padding: 3px 7px; border-radius: 20px; }
+.feat-badge { display: inline-flex; align-items: center; gap: 3px; font-size: .55rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 6px; }
+.tier-badge-std { background: #f1f5f9; color: #64748b; }
+.tier-badge-mid { background: #dbeafe; color: #1e40af; }
+.tier-badge-hi { background: #ede9fe; color: #6d28d9; }
+.tier-badge-pro { background: #fce7f3; color: #be185d; }
+.vol-slider { -webkit-appearance: none; width: 100%; height: 4px; border-radius: 4px; background: #e2e8f0; outline: none; cursor: pointer; }
+.vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #7c3aed; cursor: pointer; }
+.phone-scroll::-webkit-scrollbar { width: 3px; }
+.phone-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
 
 /* ── WATCH ASSEMBLY ── */
-.watch-assembly{
-  position:relative;display:flex;align-items:center;justify-content:center;
-  margin-left:54px;filter:drop-shadow(0 22px 38px rgba(0,0,0,.65));
-}
-.strap{position:absolute;width:136px;height:185px;z-index:1;transition:background .4s;}
-.strap-top{top:-155px;border-radius:18px 18px 0 0;}
-.strap-bottom{bottom:-155px;border-radius:0 0 18px 20px;}
-.persona-rose .strap{background:linear-gradient(to bottom,#f9a8d4,#fb7185);}
-.persona-rose .watch-case{background:linear-gradient(145deg,#fce7f3 0%,#e879a0 50%,#c2185b 100%);}
-.persona-blue .strap{background:linear-gradient(to bottom,#93c5fd,#3b82f6);}
-.persona-blue .watch-case{background:linear-gradient(145deg,#dbeafe 0%,#60a5fa 50%,#1d4ed8 100%);}
-.persona-violet .strap{background:linear-gradient(to bottom,#c4b5fd,#8b5cf6);}
-.persona-violet .watch-case{background:linear-gradient(145deg,#ede9fe 0%,#a78bfa 50%,#6d28d9 100%);}
-.watch-case{
-  width:318px;height:318px;border-radius:50%;
-  box-shadow:inset 3px 3px 8px rgba(255,255,255,.6),inset -6px -6px 18px rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.5);
-  position:relative;display:flex;align-items:center;justify-content:center;
-  z-index:10;transition:background .4s;
-}
-.crown-btn{
-  position:absolute;right:-10px;bottom:140px;width:10px;height:34px;
-  background:repeating-linear-gradient(0deg,#e2e8f0 0px,#e2e8f0 2px,#94a3b8 2px,#94a3b8 4px);
-  border-radius:7px;cursor:pointer;z-index:15;
-  box-shadow:inset -2px 0 4px rgba(0,0,0,.3);transition:transform .1s;
-}
+.watch-assembly { position: relative; display: flex; align-items: center; justify-content: center; margin-left: 54px; filter: drop-shadow(0 22px 38px rgba(0,0,0,.65)); }
+.strap { position: absolute; width: 136px; height: 185px; z-index: 1; transition: background .4s; }
+.strap-top { top: -155px; border-radius: 18px 18px 0 0; }
+.strap-bottom { bottom: -155px; border-radius: 0 0 18px 20px; }
+.persona-rose .strap { background: linear-gradient(to bottom,#f9a8d4,#fb7185); }
+.persona-rose .watch-case { background: linear-gradient(145deg,#fce7f3 0%,#e879a0 50%,#c2185b 100%); }
+.persona-blue .strap { background: linear-gradient(to bottom,#93c5fd,#3b82f6); }
+.persona-blue .watch-case { background: linear-gradient(145deg,#dbeafe 0%,#60a5fa 50%,#1d4ed8 100%); }
+.persona-violet .strap { background: linear-gradient(to bottom,#c4b5fd,#8b5cf6); }
+.persona-violet .watch-case { background: linear-gradient(145deg,#ede9fe 0%,#a78bfa 50%,#6d28d9 100%); }
+.watch-case { width: 318px; height: 318px; border-radius: 50%; box-shadow: inset 3px 3px 8px rgba(255,255,255,.6), inset -6px -6px 18px rgba(0,0,0,.45), 0 12px 30px rgba(0,0,0,.5); position: relative; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background .4s; }
+.crown-btn { position:absolute;right:-10px;bottom:140px;width:10px;height:34px; background:repeating-linear-gradient(0deg,#e2e8f0 0px,#e2e8f0 2px,#94a3b8 2px,#94a3b8 4px); border-radius:7px;cursor:pointer;z-index:15; box-shadow:inset -2px 0 4px rgba(0,0,0,.3);transition:transform .1s; }
 .crown-btn:active{transform:translateX(-2px);}
-.sos-hw-btn{
-  position:absolute;left:-10px;bottom:140px;width:10px;height:34px;
-  background:linear-gradient(to left,#ef4444,#991b1b);
-  border-radius:5px;cursor:pointer;z-index:10;
-  box-shadow:inset -2px 0 4px rgba(0,0,0,.4);transition:transform .1s;
-}
+.sos-hw-btn { position:absolute;left:-10px;bottom:140px;width:10px;height:34px; background:linear-gradient(to left,#ef4444,#991b1b); border-radius:5px;cursor:pointer;z-index:10; box-shadow:inset -2px 0 4px rgba(0,0,0,.4);transition:transform .1s; }
 .sos-hw-btn:active{transform:translateX(-2px);}
-.watch-screen-container{
-  width:294px;height:294px;border-radius:50%;
-  background:#000;overflow:hidden;position:relative;
-  box-shadow:inset 0 0 0 7px #020617;
-}
-.glass-glare{
-  position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 38%,transparent 38%);
-  border-radius:50%;pointer-events:none;z-index:200;
-}
+.watch-screen-container { width:294px;height:294px;border-radius:50%; background:#000;overflow:hidden;position:relative; box-shadow:inset 0 0 0 7px #020617; }
+.glass-glare { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 38%, transparent 38%); border-radius: 50%; pointer-events: none; z-index: 200; }
 
-/* ── CAROUSEL ── */
-.os-carousel{display:flex;height:100%;transition:transform .32s cubic-bezier(.25,1,.5,1);cursor:grab;will-change:transform;}
-.os-carousel:active{cursor:grabbing;transition:none;}
-.os-screen{width:294px;height:294px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:16px;overflow:hidden;}
+/* ── GESTURE PANELS ── */
+.vertical-panel { position: absolute; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.95); backdrop-filter: blur(10px); z-index: 100; transition: transform 0.3s cubic-bezier(0.25,1,0.5,1); display: flex; flex-direction: column; align-items: center; padding: 30px 20px; }
+#notification-center { transform: translateY(-100%); justify-content: flex-start; }
+#notification-center.active { transform: translateY(0); }
+#control-center { transform: translateY(100%); justify-content: center; }
+#control-center.active { transform: translateY(0); }
+.cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; }
+.cc-btn { background: rgba(255,255,255,0.1); border-radius: 50%; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto; cursor: pointer; transition: background 0.2s; color: #94a3b8; }
+.cc-btn.active { background: #3b82f6; color: #fff; }
+.cc-slider { width: 100%; height: 25px; background: rgba(255,255,255,0.1); border-radius: 15px; overflow: hidden; margin-top: 15px; position: relative; cursor: pointer; }
+.cc-slider-fill { width: 70%; height: 100%; background: #fff; pointer-events: none; }
+.nc-header { display: flex; justify-content: space-between; width: 100%; font-size: 0.6rem; color: #94a3b8; margin-bottom: 15px; padding: 0 10px; }
+.nc-item { background: rgba(255,255,255,0.08); width: 100%; border-radius: 12px; padding: 10px; margin-bottom: 8px; text-align: left; }
+.nc-title { font-size: 0.65rem; font-weight: bold; color: #fff; margin-bottom: 2px; display: flex; justify-content: space-between; }
+.nc-desc { font-size: 0.55rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ── WATCH FACE S0 ── */
-.clock-time{font-family:'Poppins',sans-serif;font-size:3.6rem;font-weight:800;line-height:1;margin-top:6px;background:linear-gradient(to right,#fff,#c7d2fe);-webkit-background-clip:text;color:transparent;}
-.clock-date{color:#94a3b8;font-size:.75rem;font-weight:600;letter-spacing:1.5px;}
-.complications{display:flex;gap:14px;margin-top:14px;}
-.comp{display:flex;flex-direction:column;align-items:center;font-size:.68rem;color:#cbd5e1;gap:2px;}
-.edge-ai-indicator{position:absolute;top:13px;display:flex;align-items:center;gap:4px;background:rgba(124,58,237,.25);padding:3px 8px;border-radius:12px;font-size:.56rem;color:#a78bfa;border:1px solid rgba(124,58,237,.4);}
-.pulse-dot{width:5px;height:5px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite;}
-.watch-status{position:absolute;top:10px;right:16px;display:flex;align-items:center;gap:3px;font-size:.5rem;color:rgba(255,255,255,.5);}
-.dot-nav{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;}
-.dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,transform .3s;}
-.dot.active{background:#fff;transform:scale(1.4);}
-.swipe-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.15);backdrop-filter:blur(4px);padding:4px 11px;border-radius:20px;font-size:.56rem;color:#fff;display:flex;align-items:center;gap:5px;animation:fadeOut 5s forwards;animation-delay:2s;white-space:nowrap;}
+/* ── CAROUSEL & FACES ── */
+.os-carousel { display: flex; height: 100%; transition: transform .32s cubic-bezier(.25,1,.5,1); cursor: grab; will-change: transform; }
+.os-carousel:active { cursor: grabbing; transition: none; }
+.os-screen { width: 294px; height: 294px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 16px; overflow: hidden; }
+.face-container { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; cursor: pointer; }
+.face-container.active { display: flex; }
+.clock-time { font-family: 'Poppins', sans-serif; font-size: 3.6rem; font-weight: 800; line-height: 1; margin-top: 6px; background: linear-gradient(to right,#fff,#c7d2fe); -webkit-background-clip: text; color: transparent; }
+.clock-date { color: #94a3b8; font-size: .75rem; font-weight: 600; letter-spacing: 1.5px; }
+.analog-face { width: 260px; height: 260px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.1); position: relative; display: flex; align-items: center; justify-content: center; }
+.analog-center { width: 8px; height: 8px; background: #f43f5e; border-radius: 50%; z-index: 10; }
+.hand { position: absolute; bottom: 50%; transform-origin: bottom; border-radius: 4px; background: #fff; z-index: 5; }
+.hand-hour { width: 6px; height: 60px; }
+.hand-minute { width: 4px; height: 90px; }
+.hand-second { width: 2px; height: 100px; background: #f43f5e; }
+.analog-marker { position: absolute; width: 2px; height: 10px; background: rgba(255,255,255,0.5); top: 5px; }
+.analog-marker.major { width: 4px; height: 14px; background: #fff; top: 2px; }
+.med-time { font-family: 'Poppins', sans-serif; font-size: 4.5rem; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 5px; }
+.med-vitals { display: flex; gap: 15px; font-size: 1rem; font-weight: bold; color: #f43f5e; }
 
-/* ── WEATHER S1 ── */
-.weather-bg{background:linear-gradient(160deg,#1e1b4b 0%,#0ea5e9 100%);}
+/* Complications & Status */
+.complications { display: flex; gap: 14px; margin-top: 14px; }
+.comp { display: flex; flex-direction: column; align-items: center; font-size: .68rem; color: #cbd5e1; gap: 2px; pointer-events: none; }
+.edge-ai-indicator { position: absolute; top: 13px; display: flex; align-items: center; gap: 4px; background: rgba(124,58,237,.25); padding: 3px 8px; border-radius: 12px; font-size: .56rem; color: #a78bfa; border: 1px solid rgba(124,58,237,.4); z-index: 20; pointer-events: none; }
+.pulse-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; animation: pulse 1.6s infinite; }
+.watch-status { position: absolute; top: 10px; right: 16px; display: flex; align-items: center; gap: 3px; font-size: .5rem; color: rgba(255,255,255,.5); z-index: 20; pointer-events: none; }
+.dot-nav { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; z-index: 20; }
+.dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.25); transition: background .3s,transform .3s; }
+.dot.active { background: #fff; transform: scale(1.4); }
+.swipe-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.15); backdrop-filter: blur(4px); padding: 4px 11px; border-radius: 20px; font-size: .56rem; color: #fff; display: flex; align-items: center; gap: 5px; animation: fadeOut 5s forwards; animation-delay: 2s; white-space: nowrap; pointer-events: none; z-index: 20;}
 
-/* ── HEALTH RINGS S2 ── */
-.ring-container{position:relative;width:128px;height:128px;margin-top:5px;}
-.svg-ring{width:100%;height:100%;transform:rotate(-90deg);}
-.svg-ring circle{fill:none;stroke-width:11;stroke-linecap:round;}
-.ring-bg{stroke:#1e293b;}
-.ring-move{stroke:#f43f5e;stroke-dasharray:314;stroke-dashoffset:80;}
-.ring-exercise{stroke:#22c55e;stroke-dasharray:250;stroke-dashoffset:90;}
-.ring-stand{stroke:#38bdf8;stroke-dasharray:180;stroke-dashoffset:30;}
-
-/* ── HEART RATE S3 ── */
-.hr-number{font-size:2.7rem;font-weight:700;color:#f43f5e;font-family:'Poppins';}
-#hr-canvas{width:100%;height:68px;margin:7px 0;}
-
-/* ── SPO2 S4 ── */
-.spo2-circle{
-  width:110px;height:110px;border-radius:50%;
-  background:conic-gradient(#3b82f6 0% 96%,#1e293b 96% 100%);
-  display:flex;align-items:center;justify-content:center;position:relative;
-  box-shadow:0 0 30px rgba(59,130,246,.4);
-}
-.spo2-inner{width:88px;height:88px;border-radius:50%;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-
-/* ── SLEEP S5 ── */
-.sleep-bar{display:flex;width:100%;height:18px;border-radius:9px;overflow:hidden;margin:10px 0;}
-.sleep-seg-awake{background:#f43f5e;flex:0.04;}
-.sleep-seg-rem{background:#8b5cf6;flex:0.2;}
-.sleep-seg-light{background:#38bdf8;flex:0.45;}
-.sleep-seg-deep{background:#1e40af;flex:0.31;}
-
-/* ── STRESS S6 ── */
-.stress-arc{
-  width:120px;height:60px;overflow:hidden;position:relative;margin-bottom:5px;
-}
-.stress-gauge{
-  width:120px;height:120px;border-radius:50%;
-  background:conic-gradient(#22c55e 0% 30%,#eab308 30% 60%,#f43f5e 60% 100%);
-  position:absolute;top:0;left:0;
-}
-.stress-mask{width:82px;height:82px;border-radius:50%;background:#000;position:absolute;top:19px;left:19px;}
-.stress-needle{position:absolute;bottom:0;left:50%;transform-origin:bottom center;width:2px;height:52px;background:#fff;border-radius:1px;transform:translateX(-50%) rotate(-50deg);transition:transform .5s;}
-
-/* ── ECG S7 ── */
-#ecg-canvas{width:100%;height:80px;margin:8px 0;}
-
-/* ── MEDIA S8 ── */
-.media-screen{background:linear-gradient(160deg,#0f0f23 0%,#1e1040 100%);}
-.media-art{width:78px;height:78px;border-radius:16px;margin-bottom:9px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(135deg,#7c3aed,#f43f5e);box-shadow:0 8px 24px rgba(124,58,237,.5);}
-.media-controls{display:flex;align-items:center;gap:16px;margin-top:6px;}
-.media-btn{font-size:1.25rem;color:#cbd5e1;cursor:pointer;transition:color .2s,transform .2s;}
-.media-btn:hover{color:#fff;transform:scale(1.2);}
-.media-btn.main{font-size:1.75rem;color:#fff;}
-.progress-bar-outer{width:178px;height:3px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:8px;cursor:pointer;}
-.progress-bar-inner{height:100%;width:38%;background:linear-gradient(to right,#7c3aed,#f43f5e);border-radius:4px;transition:width .5s;}
-
-/* ── DEFENSE S9 ── */
+/* Screens */
+.weather-bg { background: linear-gradient(160deg,#1e1b4b 0%,#0ea5e9 100%); }
+.ring-container { position: relative; width: 128px; height: 128px; margin-top: 5px; }
+.svg-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.svg-ring circle { fill: none; stroke-width: 11; stroke-linecap: round; }
+.ring-bg { stroke: #1e293b; }
+.ring-move { stroke: #f43f5e; stroke-dasharray: 314; stroke-dashoffset: 80; }
+.ring-exercise { stroke: #22c55e; stroke-dasharray: 250; stroke-dashoffset: 90; }
+.ring-stand { stroke: #38bdf8; stroke-dasharray: 180; stroke-dashoffset: 30; }
+.hr-number { font-size: 2.7rem; font-weight: 700; color: #f43f5e; font-family: 'Poppins'; }
+#hr-canvas { width: 100%; height: 68px; margin: 7px 0; }
+.spo2-circle { width: 110px; height: 110px; border-radius: 50%; background: conic-gradient(#3b82f6 0% 96%,#1e293b 96% 100%); display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 0 30px rgba(59,130,246,.4); }
+.spo2-inner { width: 88px; height: 88px; border-radius: 50%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sleep-bar { display: flex; width: 100%; height: 18px; border-radius: 9px; overflow: hidden; margin: 10px 0; }
+.sleep-seg-awake { background: #f43f5e; flex: 0.04; }
+.sleep-seg-rem { background: #8b5cf6; flex: 0.2; }
+.sleep-seg-light { background: #38bdf8; flex: 0.45; }
+.sleep-seg-deep { background: #1e40af; flex: 0.31; }
+.stress-arc { width: 120px; height: 60px; overflow: hidden; position: relative; margin-bottom: 5px; }
+.stress-gauge { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#22c55e 0% 30%,#eab308 30% 60%,#f43f5e 60% 100%); position: absolute; top: 0; left: 0; }
+.stress-mask { width: 82px; height: 82px; border-radius: 50%; background: #000; position: absolute; top: 19px; left: 19px; }
+.stress-needle { position: absolute; bottom: 0; left: 50%; transform-origin: bottom center; width: 2px; height: 52px; background: #fff; border-radius: 1px; transform: translateX(-50%) rotate(-50deg); transition: transform .5s; }
+#ecg-canvas { width: 100%; height: 80px; margin: 8px 0; }
+.media-screen { background: linear-gradient(160deg,#0f0f23 0%,#1e1040 100%); }
+.media-art { width: 78px; height: 78px; border-radius: 16px; margin-bottom: 9px; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: linear-gradient(135deg,#7c3aed,#f43f5e); box-shadow: 0 8px 24px rgba(124,58,237,.5); }
+.media-controls { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.media-btn { font-size: 1.25rem; color: #cbd5e1; cursor: pointer; transition: color .2s,transform .2s; }
+.media-btn:hover { color: #fff; transform: scale(1.2); }
+.media-btn.main { font-size: 1.75rem; color: #fff; }
+.progress-bar-outer { width: 178px; height: 3px; background: rgba(255,255,255,.2); border-radius: 4px; margin-top: 8px; cursor: pointer; }
+.progress-bar-inner { height: 100%; width: 38%; background: linear-gradient(to right,#7c3aed,#f43f5e); border-radius: 4px; transition: width .5s; }
 .defense-screen{background:radial-gradient(circle at center,#1e0a3c 0%,#050510 100%);}
 .defense-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:2px;width:100%;padding:0px;}
 .def-btn{background:rgba(255,255,255,.06);border-radius:1px;padding: 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.62rem;color:#f8fafc;text-align:center;gap:2px;cursor:pointer;border:1px solid rgba(255,255,255,.1);transition:background .2s;}
@@ -191,28 +191,33 @@ body{
 .def-btn i{font-size:1.3rem;}
 
 /* ── OVERLAYS ── */
-.overlay-screen{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;border-radius:50%;overflow:hidden;}
-.overlay-screen.active{opacity:1;pointer-events:all;}
-.call-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:9px;box-shadow:0 0 0 8px rgba(124,58,237,.2),0 0 0 16px rgba(124,58,237,.08);animation:call-ring 1.5s infinite;}
-.call-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:#fff;cursor:pointer;}
-.call-accept{background:#22c55e;animation:bounce 1s infinite;}
-.call-reject{background:#ef4444;}
-.walk-arrow{font-size:3.2rem;color:#38bdf8;filter:drop-shadow(0 0 18px rgba(56,189,248,.7));animation:float 2s ease-in-out infinite;}
-.pet-body{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);position:relative;margin-bottom:11px;display:flex;align-items:center;justify-content:center;}
-.pet-eye{width:15px;height:22px;background:#fff;border-radius:50%;position:absolute;top:22px;animation:blink 3s infinite;}
-.pet-eye.l{left:16px;}.pet-eye.r{right:16px;}
-.pet-mouth-happy{width:30px;height:15px;border:3px solid #fff;border-top:0;border-radius:0 0 15px 15px;position:absolute;bottom:15px;left:29px;}
-.pet-ear{width:19px;height:26px;border-radius:50% 50% 0 0;background:#7c3aed;position:absolute;}
-.pet-ear.l{top:-13px;left:15px;transform:rotate(-15deg);}
-.pet-ear.r{top:-13px;right:15px;transform:rotate(15deg);}
-.breath-circle{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.5),rgba(6,182,212,.3));border:2px solid rgba(124,58,237,.6);display:flex;align-items:center;justify-content:center;animation:breathe 8s ease-in-out infinite;margin-bottom:9px;}
-.hb-heart{font-size:2.8rem;animation:heartpump .6s ease-in-out infinite alternate;}
-.sos-bg{background:#450a0a;}
-.radar-box{position:absolute;inset:0;overflow:hidden;}
-.radar-sweep{position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 70%,rgba(239,68,68,.6) 100%);animation:spin 2s linear infinite;}
-.sos-content{z-index:10;text-align:center;}
-/* Crash/Fall overlay */
-.crash-icon{font-size:3rem;animation:shake .3s infinite alternate;}
+.overlay-screen { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; border-radius: 50%; overflow: hidden; }
+.overlay-screen.active { opacity: 1; pointer-events: all; }
+.call-avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg,#7c3aed,#4f46e5); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 9px; box-shadow: 0 0 0 8px rgba(124,58,237,.2),0 0 0 16px rgba(124,58,237,.08); animation: call-ring 1.5s infinite; }
+.call-btn { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: #fff; cursor: pointer; }
+.call-accept { background: #22c55e; animation: bounce 1s infinite; }
+.call-reject { background: #ef4444; }
+.walk-arrow { font-size: 3.2rem; color: #38bdf8; filter: drop-shadow(0 0 18px rgba(56,189,248,.7)); animation: float 2s ease-in-out infinite; }
+.pet-body { width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg,#7c3aed,#06b6d4); position: relative; margin-bottom: 11px; display: flex; align-items: center; justify-content: center; }
+.pet-eye { width: 15px; height: 22px; background: #fff; border-radius: 50%; position: absolute; top: 22px; animation: blink 3s infinite; }
+.pet-eye.l { left: 16px; } .pet-eye.r { right: 16px; }
+.pet-mouth-happy { width: 30px; height: 15px; border: 3px solid #fff; border-top: 0; border-radius: 0 0 15px 15px; position: absolute; bottom: 15px; left: 29px; }
+.pet-ear { width: 19px; height: 26px; border-radius: 50% 50% 0 0; background: #7c3aed; position: absolute; }
+.pet-ear.l { top: -13px; left: 15px; transform: rotate(-15deg); }
+.pet-ear.r { top: -13px; right: 15px; transform: rotate(15deg); }
+.breath-circle { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle,rgba(124,58,237,.5),rgba(6,182,212,.3)); border: 2px solid rgba(124,58,237,.6); display: flex; align-items: center; justify-content: center; animation: breathe 8s ease-in-out infinite; margin-bottom: 9px; }
+.hb-heart { font-size: 2.8rem; animation: heartpump .6s ease-in-out infinite alternate; }
+.sos-bg { background: #450a0a; }
+.radar-box { position: absolute; inset: 0; overflow: hidden; }
+.radar-sweep { position: absolute; inset: -50%; background: conic-gradient(from 0deg,transparent 70%,rgba(239,68,68,.6) 100%); animation: spin 2s linear infinite; }
+.sos-content { z-index: 10; text-align: center; }
+.crash-icon { font-size: 3rem; animation: shake .3s infinite alternate; }
+.maternal-bg { background: radial-gradient(circle, #be185d, #4c0519); }
+.cardiac-bg { background: radial-gradient(circle, #991b1b, #450a0a); }
+.ai-bg { background: radial-gradient(circle, #1e1b4b, #020617); }
+.gps-bg { background: radial-gradient(circle, #064e3b, #022c22); }
+.glow-brain { filter: drop-shadow(0 0 15px rgba(167, 139, 250, 0.8)); animation: float 3s ease-in-out infinite; }
+.flash-alert { animation: flash-bg 1s infinite alternate; }
 
 /* ── ANIMATIONS ── */
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1;box-shadow:0 0 10px #22c55e}}
@@ -221,21 +226,18 @@ body{
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes breathe{0%{transform:scale(1);opacity:.7}50%{transform:scale(1.5);opacity:1}100%{transform:scale(1);opacity:.7}}
 @keyframes heartpump{from{transform:scale(1)}to{transform:scale(1.25)}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-45deg)}50%{transform:translateY(-8px) rotate(-45deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
 @keyframes call-ring{0%{box-shadow:0 0 0 8px rgba(124,58,237,.2),0 0 0 16px rgba(124,58,237,.08)}50%{box-shadow:0 0 0 14px rgba(124,58,237,.3),0 0 0 26px rgba(124,58,237,.12)}100%{box-shadow:0 0 0 8px rgba(124,58,237,.2),0 0 0 16px rgba(124,58,237,.08)}}
 @keyframes fadeOut{to{opacity:0;visibility:hidden}}
 @keyframes shake{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-@keyframes ecg-enter{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
-@keyframes temp-wave{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes flash-bg{from{background-color:rgba(239,68,68,0.2)}to{background-color:rgba(239,68,68,0.6)}}
 </style>
 </head>
 <body>
 
-<!-- ════════════════ PHONE ════════════════ -->
 <div class="phone-mockup" id="phone">
   <div class="phone-notch"></div>
 
-  <!-- Header -->
   <div class="pt-10 px-5 pb-2 bg-white border-b border-slate-100 z-10 shadow-sm">
     <div class="flex justify-between items-center mb-2">
       <div>
@@ -247,16 +249,19 @@ body{
           <span class="relative flex h-2 w-2"><span class="animate-ping absolute h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative h-2 w-2 rounded-full bg-emerald-500 inline-flex"></span></span>
           LTE · Connected
         </div>
-        <div class="text-[9px] text-slate-400">🔋 85% · 💧 IP68 · 📡 LTE eSIM</div>
+        <div class="flex items-center gap-2">
+          <div class="text-[9px] text-slate-400">🔋 85% · 💧 IP68</div>
+          <button onclick="toggleTheme()" class="text-slate-400 hover:text-slate-600 transition ml-1" title="Toggle Theme">
+            <i class="fa-solid fa-moon text-[12px]" id="theme-icon"></i>
+          </button>
+        </div>
       </div>
     </div>
-    <!-- Persona -->
     <div class="flex bg-slate-100 rounded-xl p-1 mb-2">
       <button onclick="setPersona('sarah')" id="p-sarah" class="mode-tab active">👩 Sarah</button>
       <button onclick="setPersona('leo')" id="p-leo" class="mode-tab">👦 Leo</button>
-      <button onclick="setPersona('dev')" id="p-dev" class="mode-tab">⚙ N-Health</button>
+      <button onclick="setPersona('elder')" id="p-elder" class="mode-tab">🫀 Elder</button>
     </div>
-    <!-- Mode tabs -->
     <div class="mode-strip">
       <button class="mode-tab active" onclick="switchMode('health')" id="tab-health">Health</button>
       <button class="mode-tab" onclick="switchMode('joy')" id="tab-joy">Joy</button>
@@ -265,13 +270,23 @@ body{
     </div>
   </div>
 
-  <!-- Scrollable -->
   <div class="flex-1 overflow-y-auto bg-slate-50 p-3 phone-scroll">
 
-    <!-- ── HEALTH PANEL ── -->
     <div id="panel-health" class="phone-panel active space-y-3">
+      
+      <div class="phone-card bg-indigo-50 border-indigo-100 mb-2 cursor-pointer hover:bg-indigo-100 transition" onclick="triggerWatchApp('ai')">
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="!text-indigo-800 !mb-0 text-sm">🤖 Neural AI Doctor</h3>
+            <span class="feat-badge tier-badge-hi">On-Device AI</span>
+        </div>
+        <div class="flex gap-3 items-center">
+            <div class="w-10 h-10 rounded-full bg-indigo-600 flex justify-center items-center text-white shadow-lg"><i class="fa-solid fa-brain"></i></div>
+            <div class="flex-1 text-[10px] text-indigo-900 leading-tight" id="ai-coach-text">
+                "Sarah, your HRV indicates rising stress. I recommend 5 minutes of Box Breathing before your next meeting."
+            </div>
+        </div>
+      </div>
 
-      <!-- Live vitals row -->
       <div class="phone-card">
         <h3>Live Vitals <span class="feat-badge tier-badge-std ml-1">Standard</span></h3>
         <div class="grid grid-cols-4 gap-1 text-center">
@@ -282,104 +297,57 @@ body{
         </div>
       </div>
 
-      <!-- Activity Rings -->
-      <div class="phone-card">
-        <h3>Activity Goals <span class="feat-badge tier-badge-std ml-1">Standard</span></h3>
-        <div class="space-y-2.5">
-          <div class="flex items-center gap-2"><span class="text-[9px] w-12 text-rose-500 font-bold">MOVE</span><div class="health-bar-outer"><div class="health-bar-inner bg-rose-400" style="width:74%"></div></div><span class="text-[9px] text-slate-400">74%</span></div>
-          <div class="flex items-center gap-2"><span class="text-[9px] w-12 text-emerald-500 font-bold">EXERCISE</span><div class="health-bar-outer"><div class="health-bar-inner bg-emerald-400" style="width:52%"></div></div><span class="text-[9px] text-slate-400">52%</span></div>
-          <div class="flex items-center gap-2"><span class="text-[9px] w-12 text-cyan-500 font-bold">STAND</span><div class="health-bar-outer"><div class="health-bar-inner bg-cyan-400" style="width:83%"></div></div><span class="text-[9px] text-slate-400">83%</span></div>
+      <div class="phone-card hidden" id="elder-ecg-card">
+        <div class="flex justify-between items-center mb-1">
+            <h3 class="text-rose-600 !mb-0">Continuous Medical ECG</h3>
+            <span class="feat-badge tier-badge-pro">Premium</span>
         </div>
+        <div class="text-lg font-black text-rose-600">Normal Sinus Rhythm</div>
+        <div class="text-[9px] text-slate-500">Actively monitoring for Atrial Fibrillation or Cardiac Arrest.</div>
       </div>
 
-      <!-- Sleep -->
-      <div class="phone-card">
-        <h3>Sleep Tracker <span class="feat-badge tier-badge-std ml-1">Standard</span></h3>
-        <div class="flex justify-between items-center mb-2">
-          <div class="text-2xl font-black text-indigo-600">7h 24m</div>
-          <span class="mood-badge bg-emerald-100 text-emerald-700">😴 Good quality</span>
+      <div class="grid grid-cols-2 gap-2" id="sleep-stress-cards">
+        <div class="phone-card cursor-pointer hover:shadow-md" onclick="triggerWatchApp('sleep')">
+          <h3 class="text-[8.5px]">Sleep <span class="feat-badge tier-badge-std">Std</span></h3>
+          <div class="text-lg font-black text-indigo-600">7h 24m</div>
+          <div class="text-[9px] text-slate-500">😴 Good quality</div>
         </div>
-        <div class="flex w-full h-4 rounded-full overflow-hidden gap-0.5">
-          <div class="bg-rose-400 rounded-full" style="flex:.04" title="Awake"></div>
-          <div class="bg-violet-500 rounded-full" style="flex:.20" title="REM"></div>
-          <div class="bg-cyan-400 rounded-full" style="flex:.45" title="Light"></div>
-          <div class="bg-blue-700 rounded-full" style="flex:.31" title="Deep"></div>
-        </div>
-        <div class="flex gap-3 mt-1.5 text-[9px] font-bold">
-          <span class="text-rose-400">■ Awake</span><span class="text-violet-500">■ REM</span><span class="text-cyan-400">■ Light</span><span class="text-blue-700">■ Deep</span>
-        </div>
-      </div>
-
-      <!-- Stress & Menstrual -->
-      <div class="grid grid-cols-2 gap-2">
-        <div class="phone-card">
+        <div class="phone-card cursor-pointer hover:shadow-md" onclick="triggerWatchApp('stress')">
           <h3 class="text-[8.5px]">Stress <span class="feat-badge tier-badge-mid">Mid</span></h3>
-          <div class="text-2xl font-black text-amber-500">Low 😌</div>
+          <div class="text-lg font-black text-amber-500">Low 😌</div>
           <div class="text-[9px] text-slate-500">HRV: 58ms</div>
         </div>
-        <div class="phone-card" id="cycle-card">
-          <h3 class="text-[8.5px]">Cycle <span class="feat-badge tier-badge-mid">Mid</span></h3>
-          <div class="text-sm font-black text-rose-500">Day 14</div>
-          <div class="text-[9px] text-slate-500">Fertile window</div>
-        </div>
       </div>
 
-      <!-- Wrist Temp -->
-      <div class="phone-card">
-        <h3>Wrist Temperature <span class="feat-badge tier-badge-hi ml-1">Premium</span></h3>
+      <div class="phone-card" id="cycle-card">
+        <div class="flex justify-between items-center mb-1">
+            <h3 class="!mb-0 text-[10px]">Women's Health</h3>
+            <span class="feat-badge tier-badge-mid">Mid</span>
+        </div>
         <div class="flex justify-between items-center">
-          <div><div class="text-2xl font-black text-orange-400">36.4°C</div><div class="text-[9px] text-slate-500">Baseline +0.1° · Normal</div></div>
-          <div class="text-[9px] text-slate-500 text-right">Overnight avg<br><span class="font-bold text-slate-700">36.3°C</span></div>
+             <div>
+                <div class="text-sm font-black text-rose-500">Pregnancy Mode Active</div>
+                <div class="text-[9px] text-slate-500">Week 38 · Monitoring contractions</div>
+            </div>
+            <i class="fa-solid fa-baby text-pink-400 text-2xl"></i>
         </div>
       </div>
 
-      <!-- Sports modes -->
-      <div class="phone-card">
-        <h3>Sports Modes <span class="feat-badge tier-badge-mid ml-1">100+ Modes</span></h3>
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">🏃</div><div class="text-[8px] text-slate-600 font-bold">Run</div></div>
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">🚴</div><div class="text-[8px] text-slate-600 font-bold">Cycle</div></div>
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">🏊</div><div class="text-[8px] text-slate-600 font-bold">Swim</div></div>
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">🧘</div><div class="text-[8px] text-slate-600 font-bold">Yoga</div></div>
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">🏏</div><div class="text-[8px] text-slate-600 font-bold">Cricket</div></div>
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">💃</div><div class="text-[8px] text-slate-600 font-bold">Dance</div></div>
-          <div class="bg-slate-50 rounded-xl p-2 cursor-pointer hover:bg-slate-100"><div class="text-lg">🤸</div><div class="text-[8px] text-slate-600 font-bold">Gym</div></div>
-          <div class="bg-violet-50 rounded-xl p-2 cursor-pointer hover:bg-violet-100 border border-violet-100"><div class="text-lg">+93</div><div class="text-[8px] text-violet-600 font-bold">More</div></div>
-        </div>
-      </div>
-
-      <!-- Swim + Depth -->
-      <div class="phone-card bg-blue-50 border-blue-100">
-        <h3>Swim & Depth Gauge <span class="feat-badge tier-badge-hi ml-1">Premium</span></h3>
-        <div class="flex justify-between items-center">
-          <div><div class="text-2xl font-black text-blue-600">0.0m</div><div class="text-[9px] text-slate-500">Depth · Max 50m</div></div>
-          <div class="text-right"><div class="text-sm font-bold text-blue-500">💧 28°C</div><div class="text-[9px] text-slate-500">Water temp</div></div>
-        </div>
-        <div class="mt-2 text-[9px] text-blue-700 font-bold">IP68 Certified · Dive Ready</div>
-      </div>
-
-      <!-- GPS -->
-      <div class="phone-card">
-        <h3>Precision GPS <span class="feat-badge tier-badge-hi ml-1">Dual-Freq</span></h3>
-        <div class="flex justify-between items-center">
-          <div><div class="text-xl font-black text-emerald-600">±2m</div><div class="text-[9px] text-slate-500">Accuracy · L1+L5</div></div>
-          <div class="text-right"><div class="text-[9px] text-slate-500">Satellites</div><div class="font-black text-slate-700">12 locked</div></div>
-        </div>
-      </div>
-
-      <!-- AI Reminders -->
-      <div class="phone-card">
-        <h3>Edge AI Reminders <span class="feat-badge tier-badge-std ml-1">On-Device</span></h3>
-        <div class="space-y-1.5">
-          <div class="flex items-center gap-2 text-[10px] text-slate-600"><div class="w-2 h-2 bg-blue-400 rounded-full"></div>💧 Drink water — 2 hrs since last sip</div>
-          <div class="flex items-center gap-2 text-[10px] text-slate-600"><div class="w-2 h-2 bg-violet-400 rounded-full"></div>🧘 Stand up in 12 minutes</div>
-          <div class="flex items-center gap-2 text-[10px] text-slate-600"><div class="w-2 h-2 bg-emerald-400 rounded-full"></div>🎯 700 steps left to daily goal!</div>
-        </div>
-      </div>
     </div>
 
-    <!-- ── JOY PANEL ── -->
     <div id="panel-joy" class="phone-panel space-y-3">
+      
+      <div class="phone-card border-blue-200 bg-blue-50">
+        <h3 class="!mb-1 !text-blue-800">Gesture Navigation Active</h3>
+        <p class="text-[9px] text-blue-900/80 mb-2">Try these directly on the watch simulator to the right:</p>
+        <ul class="text-[10px] text-slate-700 space-y-1.5 ml-4 list-disc font-medium">
+            <li><b>Swipe UP <i class="fa-solid fa-arrow-up"></i></b> Control Center.</li>
+            <li><b>Swipe DOWN <i class="fa-solid fa-arrow-down"></i></b> Notifications.</li>
+            <li><b>Swipe LEFT/RIGHT <i class="fa-solid fa-arrows-left-right"></i></b> Browse Apps.</li>
+            <li><b>Tap Face <i class="fa-solid fa-hand-pointer"></i></b> Change Watch Face.</li>
+        </ul>
+      </div>
+
       <div class="joy-card rose" onclick="triggerWatchApp('heartbeat')">
         <div class="flex items-center gap-3 mb-1"><span class="text-2xl">💗</span><div><div class="font-bold text-slate-800 text-sm">Heartbeat Bridge</div><div class="text-[9px] text-slate-600">Send your live pulse to a loved one</div></div></div>
         <button class="w-full bg-white/70 text-slate-800 py-2 rounded-xl text-xs font-bold mt-1 border border-rose-200">Send My Heartbeat 💓</button>
@@ -388,27 +356,7 @@ body{
         <div class="flex items-center gap-3 mb-1"><span class="text-2xl">🫧</span><div><div class="font-bold text-slate-800 text-sm">Box Breathing · Calm Mode</div><div class="text-[9px] text-slate-600">Elevated HR detected — relax now</div></div></div>
         <button class="w-full bg-white/70 text-slate-800 py-2 rounded-xl text-xs font-bold mt-1 border border-cyan-200">Start Breathing Guide 🌬</button>
       </div>
-      <div class="joy-card" onclick="triggerWatchApp('guardian')">
-        <div class="flex items-center gap-3 mb-1"><span class="text-2xl">🐾</span><div><div class="font-bold text-slate-800 text-sm">Guardian Pet — Pixel</div><div class="text-[9px] text-slate-600">Digital companion · On patrol</div></div></div>
-        <div class="flex gap-2 mt-1"><span class="mood-badge bg-violet-100 text-violet-700">😊 Happy</span><span class="mood-badge bg-amber-100 text-amber-700">⭐ 340 XP</span><span class="mood-badge bg-emerald-100 text-emerald-700">🔋 Charged</span></div>
-      </div>
-      <!-- Cellular LTE badge -->
-      <div class="phone-card bg-violet-50 border-violet-100">
-        <div class="flex items-center justify-between">
-          <div><div class="font-bold text-violet-800 text-sm">📡 Standalone LTE Mode</div><div class="text-[9px] text-slate-500">Calls & messages without phone nearby</div></div>
-          <span class="feat-badge tier-badge-hi">Premium</span>
-        </div>
-        <button onclick="showToast('📡 LTE Mode: Active — No phone needed!')" class="mt-2 w-full bg-violet-600 text-white py-2 rounded-xl text-xs font-bold hover:bg-violet-700 transition">Enable Standalone Mode</button>
-      </div>
-      <!-- Double Tap gesture -->
-      <div class="phone-card amber joy-card" onclick="showToast('✌️ Double Tap gesture enabled!')">
-        <div class="flex items-center gap-3"><span class="text-2xl">✌️</span><div><div class="font-bold text-slate-800 text-sm">Double Tap Gesture <span class="feat-badge tier-badge-hi">Premium</span></div><div class="text-[9px] text-slate-600">Pinch fingers to answer calls, pause music hands-free</div></div></div>
-      </div>
-      <!-- Find Phone -->
-      <div class="phone-card cursor-pointer hover:shadow-md transition" onclick="findPhone()">
-        <div class="flex items-center justify-between"><div><div class="font-bold text-slate-800 text-sm">📱 Find My Phone <span class="feat-badge tier-badge-std ml-1">Standard</span></div><div class="text-[9px] text-slate-500">Ping your paired device loudly</div></div><button class="bg-violet-600 text-white text-xs px-4 py-2 rounded-xl font-bold hover:bg-violet-700 transition">Ping!</button></div>
-      </div>
-      <!-- Media -->
+      
       <div class="phone-card">
         <h3>Now Playing <span class="feat-badge tier-badge-std ml-1">Camera & Music</span></h3>
         <div class="flex items-center gap-3">
@@ -424,7 +372,6 @@ body{
       </div>
     </div>
 
-    <!-- ── NOTIFS PANEL ── -->
     <div id="panel-notifs" class="phone-panel space-y-2">
       <div class="flex items-center justify-between mb-2"><div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Notifications</div><span class="feat-badge tier-badge-std">Smart Mirror</span></div>
       <div class="notif-pill"><div class="notif-icon" style="background:#dcfce7">💬</div><div><div class="text-xs font-bold text-slate-800">WhatsApp · Mom</div><div class="text-[9px] text-slate-500">Are you home safe?</div></div><div class="ml-auto text-[9px] text-slate-400">2m</div></div>
@@ -432,26 +379,7 @@ body{
       <div class="notif-pill"><div class="notif-icon" style="background:#fef9c3">✉️</div><div><div class="text-xs font-bold text-slate-800">Gmail · Mastek HR</div><div class="text-[9px] text-slate-500">Interview confirmed for Mon…</div></div><div class="ml-auto text-[9px] text-slate-400">1h</div></div>
       <div class="notif-pill"><div class="notif-icon" style="background:#fce7f3">📍</div><div><div class="text-xs font-bold text-slate-800">Safe Zone · Leo</div><div class="text-[9px] text-slate-500">✅ Arrived at School 8:42 AM</div></div><div class="ml-auto text-[9px] text-slate-400">3h</div></div>
 
-      <!-- Bluetooth calling -->
-      <div class="phone-card bg-emerald-50 border-emerald-100">
-        <div class="flex items-center justify-between mb-1"><div class="font-bold text-emerald-800 text-sm">📞 Bluetooth Calling <span class="feat-badge tier-badge-mid ml-1">Mid-Tier</span></div></div>
-        <div class="text-[9px] text-emerald-700 mb-2">Built-in mic & speaker — answer calls from wrist</div>
-        <button onclick="triggerWatchApp('ghost-call')" class="w-full bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold hover:bg-emerald-700 transition">📞 Make / Receive Call</button>
-      </div>
-
-      <!-- Voice assistant -->
-      <div class="phone-card">
-        <div class="flex items-center justify-between mb-1"><div class="font-bold text-slate-800 text-sm">🎙 Edge AI Voice Assistant <span class="feat-badge tier-badge-hi ml-1">Premium</span></div></div>
-        <div class="text-[9px] text-slate-500 mb-2">On-device commands. No internet needed.</div>
-        <div class="flex gap-2 flex-wrap">
-          <button onclick="showToast('⏱ Timer set for 15 minutes!')" class="bg-slate-100 text-slate-700 text-[9px] py-1.5 px-3 rounded-xl font-bold hover:bg-slate-200 transition">⏱ Set Timer</button>
-          <button onclick="showToast('⏰ Alarm set for 7:00 AM!')" class="bg-slate-100 text-slate-700 text-[9px] py-1.5 px-3 rounded-xl font-bold hover:bg-slate-200 transition">⏰ Set Alarm</button>
-          <button onclick="showToast('📝 Reminder saved locally!')" class="bg-slate-100 text-slate-700 text-[9px] py-1.5 px-3 rounded-xl font-bold hover:bg-slate-200 transition">📝 Remind Me</button>
-        </div>
-      </div>
-
-      <!-- Quick Replies -->
-      <div class="phone-card">
+      <div class="phone-card mt-4">
         <h3>Quick Reply</h3>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="quickReply('running')" class="bg-slate-100 text-slate-700 text-[9px] py-2 px-2 rounded-xl font-bold hover:bg-slate-200 transition">⏱ Running 5 mins late</button>
@@ -462,66 +390,85 @@ body{
       </div>
     </div>
 
-    <!-- ── DEFENSE PANEL ── -->
     <div id="panel-defense" class="phone-panel space-y-3">
-      <div id="defense-sarah">
+      
+      <div id="defense-sarah" class="persona-section">
+        <div class="phone-card bg-pink-50 border-pink-200 mb-3">
+          <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2 text-pink-700 font-bold text-sm"><i class="fa-solid fa-person-pregnant"></i> Maternal Care Alert</div>
+              <span class="feat-badge bg-pink-200 text-pink-800">Active</span>
+          </div>
+          <p class="text-[9px] text-pink-800/80 mb-2">Watch is monitoring contractions and vitals. Press to simulate delivery alert.</p>
+          <button onclick="triggerWatchApp('maternal')" class="w-full bg-pink-600 text-white py-2 rounded-xl text-xs font-bold hover:bg-pink-700 transition">🚨 Trigger Delivery Alert</button>
+        </div>
+
         <div class="phone-card bg-rose-50 border-rose-100 mb-3">
-          <div class="flex items-center gap-2 text-rose-600 mb-1 font-bold text-sm"><i class="fa-solid fa-microphone-lines"></i> Edge AI Safe Word</div>
+          <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2 text-rose-600 font-bold text-sm"><i class="fa-solid fa-microphone-lines"></i> Neural AI Safe Word</div>
+              <span class="feat-badge tier-badge-hi">Premium</span>
+          </div>
           <p class="text-[9px] text-rose-800/80 mb-2">Listening for: <b>"Cancel Plan"</b> · On-device · Zero cloud.</p>
           <div class="flex gap-2">
             <button onclick="triggerWatchApp('ghost-call')" class="flex-1 bg-white text-slate-800 py-2 rounded-xl text-xs font-bold border border-rose-200 hover:bg-rose-50 transition">📞 Ghost Call</button>
             <button onclick="triggerWatchApp('safe-walk')" class="flex-1 bg-rose-600 text-white py-2 rounded-xl text-xs font-bold hover:bg-rose-700 transition">🚶 Safe Walk</button>
           </div>
         </div>
+      </div>
+
+      <div id="defense-leo" class="hidden persona-section space-y-3">
+        <div class="phone-card border-emerald-200 bg-emerald-50 cursor-pointer hover:bg-emerald-100 transition" onclick="triggerWatchApp('gps')">
+          <div class="flex justify-between items-center mb-1">
+              <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm"><i class="fa-solid fa-satellite-dish"></i> Live GPS Tracking</div>
+              <span class="bg-emerald-600 text-white text-[8px] px-2 py-0.5 rounded-full font-bold animate-pulse">● LIVE</span>
+          </div>
+          <div class="text-[9px] text-emerald-900/80 mb-2">Tap to view Leo's perspective on watch.</div>
+          <div class="relative mt-1 h-24 rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+               <div class="absolute inset-0 bg-cover bg-center opacity-50" style="background-image:url('https://www.transparenttextures.com/patterns/cartographer.png');"></div>
+              <div class="absolute w-8 h-8 bg-blue-500/30 rounded-full animate-ping"></div>
+              <div class="absolute w-3 h-3 bg-blue-600 rounded-full border-2 border-white shadow-lg"></div>
+              <div class="absolute bottom-2 left-2 bg-white/90 px-2 py-1 rounded text-[8px] font-bold text-slate-700">Leo · NMIMS Campus</div>
+          </div>
+        </div>
+
+        <div class="phone-card bg-blue-50 border-blue-100">
+          <div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2 text-blue-600 font-bold text-sm"><i class="fa-solid fa-map-location-dot"></i> Safe Zones</div><span class="bg-emerald-500 text-white text-[9px] px-2 py-0.5 rounded-md font-bold">✅ SCHOOL</span></div>
+          <div class="flex gap-2 mt-2">
+            <button onclick="triggerWatchApp('guardian')" class="flex-1 bg-blue-600 text-white py-2 rounded-xl text-xs font-bold hover:bg-blue-700 transition">🐾 Pet Screen</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="defense-elder" class="hidden persona-section space-y-3">
+        <div class="phone-card border-red-200 bg-red-50 mb-3">
+          <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2 text-red-700 font-bold text-sm"><i class="fa-solid fa-heart-crack"></i> Cardiac Event Alert</div>
+              <span class="feat-badge tier-badge-pro">Pro</span>
+          </div>
+          <p class="text-[9px] text-red-800/80 mb-2">Simulate a sudden drop in heart rate and irregular ECG indicating Cardiac Arrest.</p>
+          <button onclick="triggerWatchApp('cardiac')" class="w-full bg-red-700 text-white py-2 rounded-xl text-xs font-bold hover:bg-red-800 transition shadow-lg shadow-red-700/40">💔 Simulate Heart Attack Alert</button>
+        </div>
+
         <div class="phone-card border-orange-100 bg-orange-50 mb-3">
-          <div class="flex items-center gap-2 text-orange-600 mb-1 font-bold text-sm"><i class="fa-solid fa-car-burst"></i> Crash & Fall Detection <span class="feat-badge tier-badge-hi ml-1">Premium</span></div>
+          <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2 text-orange-600 font-bold text-sm"><i class="fa-solid fa-car-burst"></i> Crash & Fall Detect</div>
+              <span class="feat-badge tier-badge-hi">Premium</span>
+          </div>
           <p class="text-[9px] text-orange-800/80 mb-2">High-G accelerometer detects hard falls or crashes. Auto-alerts 911.</p>
           <button onclick="triggerWatchApp('crash')" class="w-full bg-orange-500 text-white py-2 rounded-xl text-xs font-bold hover:bg-orange-600 transition">Simulate Fall Alert</button>
         </div>
-        <div class="phone-card border-red-100 bg-red-50">
-          <div class="flex items-center gap-2 text-red-600 mb-1 font-bold text-sm"><i class="fa-solid fa-rectangle-exclamation"></i> Emergency SOS</div>
-          <p class="text-[9px] text-red-800/80 mb-2">Tri-lateral: 911 · Family · 500m Mesh Broadcast + biometrics</p>
-          <button onclick="triggerSOS()" class="w-full bg-red-600 text-white py-2.5 rounded-xl text-sm font-black hover:bg-red-700 transition tracking-widest">⚠ TRIGGER SOS</button>
-        </div>
       </div>
-      <div id="defense-leo" class="hidden space-y-3">
-        <div class="phone-card bg-blue-50 border-blue-100">
-          <div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2 text-blue-600 font-bold text-sm"><i class="fa-solid fa-map-location-dot"></i> Safe Zones</div><span class="bg-emerald-500 text-white text-[9px] px-2 py-0.5 rounded-md font-bold">✅ SCHOOL</span></div>
-          <p class="text-[9px] text-blue-800/80 mb-2">Guardian Pet active. Precision GPS ±2m. Next ping 3:30 PM.</p>
-          <div class="flex gap-2">
-            <button onclick="triggerWatchApp('guardian')" class="flex-1 bg-blue-600 text-white py-2 rounded-xl text-xs font-bold hover:bg-blue-700 transition">🐾 Pet Screen</button>
-            <button onclick="triggerWatchApp('breathing')" class="flex-1 bg-cyan-500 text-white py-2 rounded-xl text-xs font-bold hover:bg-cyan-600 transition">🫧 Calm</button>
-          </div>
-        </div>
-        <div class="phone-card border-amber-100 bg-amber-50">
-          <div class="text-amber-700 font-bold text-sm mb-1">📍 Live Location · Dual-Freq GPS</div>
-          <div class="text-[9px] text-amber-900/80">Leo · NMIMS Campus · 0.3 km from home</div>
-          <div class="mt-2 h-14 rounded-xl overflow-hidden bg-gradient-to-br from-blue-100 to-emerald-100 flex items-center justify-center text-[9px] text-slate-500 font-bold">🗺 Live Map · ±2m Precision</div>
-        </div>
+
+      <div class="phone-card border-red-100 bg-red-50 mt-4">
+        <div class="flex items-center gap-2 text-red-600 mb-1 font-bold text-sm"><i class="fa-solid fa-rectangle-exclamation"></i> Emergency SOS</div>
+        <p class="text-[9px] text-red-800/80 mb-2">Tri-lateral: 911 · Family · 500m Mesh Broadcast + biometrics</p>
+        <button onclick="triggerSOS()" class="w-full bg-red-600 text-white py-2.5 rounded-xl text-sm font-black hover:bg-red-700 transition tracking-widest shadow-lg shadow-red-600/30">⚠ TRIGGER SOS</button>
       </div>
-      <div id="defense-dev" class="hidden phone-card">
-        <div class="text-violet-700 font-bold text-sm mb-2">⚙ Diagnostics</div>
-        <div class="space-y-1.5 text-[9px] text-slate-600 font-mono">
-          <div class="flex justify-between"><span>Edge AI Model</span><span class="text-violet-600">YOLOv8-nano v2.3</span></div>
-          <div class="flex justify-between"><span>Safe Word Engine</span><span class="text-emerald-600">ACTIVE</span></div>
-          <div class="flex justify-between"><span>eSIM / LTE</span><span class="text-blue-600">Connected</span></div>
-          <div class="flex justify-between"><span>GPS Satellites</span><span class="text-emerald-600">12 locked · L1+L5</span></div>
-          <div class="flex justify-between"><span>SpO2 Sensor</span><span class="text-blue-600">Continuous</span></div>
-          <div class="flex justify-between"><span>ECG Hardware</span><span class="text-emerald-600">Medical-grade</span></div>
-          <div class="flex justify-between"><span>Temp Sensor</span><span class="text-orange-400">36.4°C</span></div>
-          <div class="flex justify-between"><span>Depth Gauge</span><span class="text-cyan-500">0.0m · IP68</span></div>
-          <div class="flex justify-between"><span>Crash Detect G</span><span class="text-rose-500">0.12g (OK)</span></div>
-          <div class="flex justify-between"><span>Mesh Range</span><span class="text-blue-600">487m</span></div>
-          <div class="flex justify-between"><span>Uptime</span><span class="text-slate-500">14h 22m</span></div>
-        </div>
-      </div>
+
     </div>
 
-  </div><!-- end scroll -->
-  <div id="toast" class="absolute bottom-14 left-4 right-4 bg-slate-900 text-white text-xs text-center py-3 rounded-2xl font-bold opacity-0 transition-opacity duration-300 z-50 pointer-events-none"></div>
+  </div><div id="toast" class="absolute bottom-14 left-4 right-4 bg-slate-900 text-white text-xs text-center py-3 rounded-2xl font-bold opacity-0 transition-opacity duration-300 z-50 pointer-events-none"></div>
 </div>
 
-<!-- ════════════════ WATCH ════════════════ -->
 <div class="watch-assembly persona-rose" id="watch-wrap">
   <div class="strap strap-top"></div>
   <div class="strap strap-bottom"></div>
@@ -532,26 +479,79 @@ body{
 
     <div class="watch-screen-container" id="watch-viewport">
 
-      <!-- 10-screen carousel, each 294px wide -->
+      <div class="vertical-panel" id="notification-center">
+          <div class="nc-header">
+              <span class="flex items-center gap-1 text-[10px]"><i class="fa-solid fa-signal text-blue-400"></i> LTE</span>
+              <span class="flex items-center gap-1 text-[10px]"><i class="fa-brands fa-bluetooth-b text-blue-500"></i> BT</span>
+              <span class="flex items-center gap-1 text-[10px]"><i class="fa-solid fa-bolt text-green-400"></i> 85% Charging</span>
+          </div>
+          <div class="w-full font-bold text-[0.7rem] mb-2 mt-2 border-b border-slate-700 pb-1">Notifications</div>
+          <div class="nc-item">
+              <div class="nc-title">Mom <span class="text-[0.5rem] font-normal">2m ago</span></div>
+              <div class="nc-desc">Are you home safe?</div>
+          </div>
+          <div class="nc-item">
+              <div class="nc-title">Deepak <span class="text-[0.5rem] font-normal">8m ago</span></div>
+              <div class="nc-desc">On my way, 10 mins!</div>
+          </div>
+          <div class="text-[0.5rem] text-slate-500 mt-auto mb-2"><i class="fa-solid fa-arrow-up"></i> Swipe up to close</div>
+      </div>
+
+      <div class="vertical-panel" id="control-center">
+          <div class="text-[0.5rem] text-slate-500 mt-2 mb-auto"><i class="fa-solid fa-arrow-down"></i> Swipe down to close</div>
+          <div class="cc-grid mb-2">
+              <div class="cc-btn active" onclick="this.classList.toggle('active')"><i class="fa-solid fa-wifi"></i></div>
+              <div class="cc-btn active" onclick="this.classList.toggle('active')"><i class="fa-brands fa-bluetooth-b"></i></div>
+              <div class="cc-btn" onclick="this.classList.toggle('active')"><i class="fa-solid fa-headphones"></i></div>
+              <div class="cc-btn" onclick="showToast('📱 Pinging phone...'); if(navigator.vibrate)navigator.vibrate(200);"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          </div>
+          <div class="w-full text-[9px] text-slate-400 mt-2 mb-1 pl-2 font-bold">BRIGHTNESS</div>
+          <div class="cc-slider" onclick="scrubBrightness(event, this)">
+              <div class="cc-slider-fill" id="brightness-fill"></div>
+              <i class="fa-solid fa-sun absolute left-2 top-1/2 transform -translate-y-1/2 text-slate-800 text-[0.6rem]"></i>
+          </div>
+      </div>
+
       <div class="os-carousel" id="carousel" style="width:1000%">
 
-        <!-- S0: Watch Face -->
-        <div class="os-screen">
-          <div class="edge-ai-indicator"><div class="pulse-dot"></div> Edge AI</div>
-          <div class="watch-status"><i class="fa-solid fa-signal text-emerald-400"></i> <i class="fa-solid fa-battery-three-quarters text-green-400"></i></div>
-          <div class="clock-time" id="clock">10:24</div>
-          <div class="clock-date" id="date-lbl">WED, JUN 25</div>
-          <div class="complications">
-            <div class="comp"><span id="w-weather-icon">⛅</span><span id="w-temp">28°</span></div>
-            <div class="comp"><i class="fa-solid fa-shoe-prints text-emerald-400"></i><span>8.4k</span></div>
-            <div class="comp"><i class="fa-solid fa-bolt text-blue-400"></i><span>85%</span></div>
-            <div class="comp"><i class="fa-solid fa-heart text-rose-400"></i><span id="w-hr-comp">72</span></div>
-          </div>
-          <div class="dot-nav" id="dots0"></div>
-          <div class="swipe-hint"><i class="fa-solid fa-arrow-left"></i> Swipe <i class="fa-solid fa-arrow-right"></i></div>
+        <div class="os-screen" id="watch-face-wrapper" onclick="nextWatchFace()">
+            <div class="edge-ai-indicator z-20"><div class="pulse-dot"></div> Neural AI</div>
+            <div class="watch-status z-20"><i class="fa-solid fa-signal text-emerald-400"></i> <i class="fa-solid fa-battery-three-quarters text-green-400"></i></div>
+            <div class="swipe-hint z-20"><i class="fa-solid fa-arrows-up-down-left-right"></i> Gestures active</div>
+
+            <div class="face-container active" id="face-0">
+                <div id="w-greeting" class="text-[9px] text-indigo-300 font-bold uppercase tracking-widest mt-3">GOOD MORNING</div>
+                <div class="clock-time" id="clock-digital">10:24</div>
+                <div class="clock-date" id="date-lbl">WED, JUN 25</div>
+                <div class="complications">
+                    <div class="comp"><span id="w-weather-icon">⛅</span><span>28°</span></div>
+                    <div class="comp"><i class="fa-solid fa-shoe-prints text-emerald-400"></i><span>8.4k</span></div>
+                    <div class="comp"><i class="fa-solid fa-heart text-rose-400"></i><span>72</span></div>
+                </div>
+            </div>
+
+            <div class="face-container" id="face-1">
+                <div class="analog-face" id="analog-dial">
+                    <div class="hand hand-hour" id="hand-hour"></div>
+                    <div class="hand hand-minute" id="hand-minute"></div>
+                    <div class="hand hand-second" id="hand-second"></div>
+                    <div class="analog-center"></div>
+                </div>
+                <div class="absolute bottom-12 font-bold text-[10px] tracking-widest text-slate-400">SPYROB</div>
+                <div class="absolute bottom-6 font-bold text-[8px] text-rose-500 tracking-widest">TAP TO SWITCH</div>
+            </div>
+
+            <div class="face-container" id="face-2">
+                <div class="text-[9px] text-red-400 font-bold tracking-widest mb-1">MEDICAL MODE</div>
+                <div class="med-time" id="clock-med">10:24</div>
+                <div class="med-vitals"><i class="fa-solid fa-heart"></i> 72 BPM</div>
+                <div class="text-[10px] text-blue-400 font-bold mt-1">SpO2: 98%</div>
+                <div class="text-[10px] text-orange-400 font-bold mt-1">Temp: 36.4°C</div>
+             </div>
+
+            <div class="dot-nav" id="dots0"></div>
         </div>
 
-        <!-- S1: Weather -->
         <div class="os-screen weather-bg">
           <div class="text-4xl mb-1">⛅</div>
           <div class="text-[11px] text-blue-200 font-bold uppercase tracking-widest">SHIRPUR</div>
@@ -566,7 +566,6 @@ body{
           <div class="dot-nav" id="dots1"></div>
         </div>
 
-        <!-- S2: Health Rings -->
         <div class="os-screen">
           <div class="text-[9px] text-slate-400 font-bold tracking-widest">ACTIVITY</div>
           <div class="ring-container">
@@ -585,7 +584,6 @@ body{
           <div class="dot-nav" id="dots2"></div>
         </div>
 
-        <!-- S3: Heart Rate + ECG (Medical) -->
         <div class="os-screen" style="background:#0a0010">
           <div class="text-[9px] text-rose-400 font-bold tracking-widest flex items-center gap-1">
             <span style="animation:heartpump .7s ease-in-out infinite alternate;display:inline-block">❤️</span> HEART RATE
@@ -597,7 +595,6 @@ body{
           <div class="dot-nav" id="dots3"></div>
         </div>
 
-        <!-- S4: SpO2 -->
         <div class="os-screen" style="background:#00080f">
           <div class="text-[9px] text-blue-400 font-bold tracking-widest mb-3">BLOOD OXYGEN · SpO2</div>
           <div class="spo2-circle">
@@ -613,7 +610,6 @@ body{
           <div class="dot-nav" id="dots4"></div>
         </div>
 
-        <!-- S5: Sleep -->
         <div class="os-screen" style="background:#06001a">
           <div class="text-[9px] text-violet-400 font-bold tracking-widest">LAST NIGHT</div>
           <div style="font-family:'Poppins',sans-serif;font-size:2.4rem;font-weight:800;color:#fff;line-height:1.1;margin-top:4px">7h 24m</div>
@@ -628,17 +624,14 @@ body{
             <span class="text-rose-400">■ Awake</span><span class="text-violet-400">■ REM</span><span class="text-cyan-400">■ Light</span><span class="text-blue-600">■ Deep</span>
           </div>
           <div class="text-[8px] text-slate-500 mt-2">11:02 PM → 6:26 AM</div>
-          <div class="dot-nav" id="dots5"></div>
+           <div class="dot-nav" id="dots5"></div>
         </div>
 
-        <!-- S6: Stress & Breathing -->
         <div class="os-screen" style="background:#0a0a00">
           <div class="text-[9px] text-amber-400 font-bold tracking-widest mb-2">STRESS LEVEL</div>
-          <!-- Simple arc gauge -->
           <div style="position:relative;width:120px;height:65px;overflow:hidden;margin-bottom:6px">
             <div style="position:absolute;inset:0;border-radius:60px 60px 0 0;background:conic-gradient(from 180deg at 50% 100%,#22c55e 0deg 54deg,#eab308 54deg 108deg,#ef4444 108deg 180deg)"></div>
             <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80px;height:40px;background:#0a0a00;border-radius:40px 40px 0 0"></div>
-            <!-- needle at low stress ~30% -->
             <div style="position:absolute;bottom:0;left:50%;width:2px;height:52px;background:#fff;border-radius:1px;transform-origin:bottom center;transform:translateX(-50%) rotate(-60deg)"></div>
           </div>
           <div style="font-family:'Poppins';font-size:1.8rem;font-weight:800;color:#22c55e;line-height:1">Low</div>
@@ -647,7 +640,6 @@ body{
           <div class="dot-nav" id="dots6"></div>
         </div>
 
-        <!-- S7: ECG (Medical Grade) -->
         <div class="os-screen" style="background:#030010">
           <div class="text-[9px] text-rose-400 font-bold tracking-widest flex items-center gap-1 mb-1">
             ⚡ MEDICAL ECG
@@ -657,10 +649,9 @@ body{
           <div class="text-[8px] text-emerald-400 font-bold">Normal Sinus Rhythm</div>
           <div class="text-[7px] text-slate-500 mt-1">Medical-grade 30s recording · Store to Health app</div>
           <button onclick="showToast('📄 ECG saved to health records!')" class="mt-1 bg-rose-900/50 text-rose-300 text-[8px] px-3 py-1 rounded-full border border-rose-800">Save ECG Record</button>
-          <div class="dot-nav" id="dots7"></div>
+           <div class="dot-nav" id="dots7"></div>
         </div>
 
-        <!-- S8: Media + Camera -->
         <div class="os-screen media-screen">
           <div class="media-art">🎵</div>
           <div class="text-[11px] font-bold text-white truncate w-full text-center">Blinding Lights</div>
@@ -680,9 +671,8 @@ body{
           <div class="dot-nav" id="dots8"></div>
         </div>
 
-        <!-- S9: Defense Hub -->
         <div class="os-screen defense-screen">
-          <div class="text-[9px] font-bold text-white tracking-widest bg-violet-700 px-3 py-0.5 rounded-full mb-1">🛡 DEFENSE</div>
+          <div class="text-[9px] font-bold text-white tracking-widest bg-violet-700 px-3 py-0.5 rounded-full mb-1">🛡 DEFENSE HUB</div>
           <div class="defense-grid">
             <div class="def-btn" onclick="triggerOverlay('ghost-call')"><i class="fa-solid fa-phone text-emerald-400"></i>Ghost Call</div>
             <div class="def-btn" onclick="triggerOverlay('safe-walk')"><i class="fa-solid fa-location-arrow text-blue-400"></i>Safe Walk</div>
@@ -695,10 +685,39 @@ body{
           <div class="dot-nav" id="dots9"></div>
         </div>
 
-      </div><!-- end carousel -->
+      </div><div class="overlay-screen ai-bg" id="overlay-ai">
+        <i class="fa-solid fa-brain text-4xl text-indigo-400 mb-2 glow-brain"></i>
+        <div class="text-sm font-bold text-white mb-2">Neural AI Coach</div>
+        <div class="text-[9px] text-indigo-200 text-center px-4 leading-relaxed mb-3">
+            "Your resting heart rate is optimal at 72 BPM, but sleep was fragmented. I suggest 5 mins of meditation."
+        </div>
+        <button class="bg-indigo-600 text-white text-[9px] px-5 py-1.5 rounded-full" onclick="closeOverlays()">Acknowledge</button>
+      </div>
 
-      <!-- ─── OVERLAYS ─── -->
-      <!-- Ghost Call -->
+      <div class="overlay-screen maternal-bg flash-alert" id="overlay-maternal">
+        <i class="fa-solid fa-person-pregnant text-4xl text-white mb-1"></i>
+        <div class="text-xl font-black text-white mt-1">LABOR DETECTED</div>
+        <div class="text-[9px] text-pink-200 mb-2 text-center px-4 font-bold">Contractions are 5 minutes apart.</div>
+        <div class="text-[8px] text-white bg-pink-900/50 px-3 py-1 rounded-full mb-3 border border-pink-700">Notifying Husband & Hospital...</div>
+        <button class="bg-white/20 text-white text-[10px] px-5 py-2 rounded-full font-bold border border-white/50" onclick="closeOverlays()">Cancel</button>
+      </div>
+
+      <div class="overlay-screen cardiac-bg flash-alert" id="overlay-cardiac">
+        <i class="fa-solid fa-heart-crack text-5xl text-white mb-1 animate-pulse"></i>
+        <div class="text-2xl font-black text-white mt-1">CARDIAC EVENT</div>
+        <div class="text-[10px] text-red-200 mb-2 text-center px-4 font-bold">Irregular rhythm & HR drop detected.</div>
+        <div class="text-[9px] text-white bg-red-900/80 px-4 py-1.5 rounded-full mb-3 font-bold border border-red-500">Dispatching Ambulance</div>
+        <button class="bg-white/20 text-white text-[10px] px-6 py-2 rounded-full font-bold border border-white/50" onclick="closeOverlays()">Cancel</button>
+      </div>
+
+      <div class="overlay-screen gps-bg" id="overlay-gps">
+        <div class="absolute inset-0 overflow-hidden"><div class="absolute inset-[-50%] bg-[conic-gradient(from_0deg,transparent_70%,rgba(52,211,153,0.3)_100%)] animate-[spin_3s_linear_infinite]"></div></div>
+        <i class="fa-solid fa-satellite-dish text-4xl text-emerald-400 mb-2 z-10"></i>
+        <div class="text-lg font-black text-white z-10">Live Sharing: ON</div>
+        <div class="text-[9px] text-emerald-100 z-10 text-center px-4 mt-1 font-bold">Parents are viewing your location.</div>
+        <button class="mt-4 bg-emerald-700 text-white text-[9px] px-5 py-1.5 rounded-full z-10 shadow-lg" onclick="closeOverlays()">Return</button>
+      </div>
+
       <div class="overlay-screen" id="overlay-ghost-call" style="background:#0d0d1a">
         <div class="call-avatar">👨</div>
         <div class="text-[9px] text-slate-400 mb-0.5">Incoming Call · BT Speaker</div>
@@ -709,7 +728,6 @@ body{
         </div>
       </div>
 
-      <!-- Safe Walk -->
       <div class="overlay-screen" id="overlay-safe-walk" style="background:#0a0a1e">
         <div class="text-[8px] text-cyan-400 font-bold mb-1 uppercase tracking-widest">🧭 Haptic Navigation</div>
         <div class="walk-arrow"><i class="fa-solid fa-location-arrow" style="transform:rotate(-45deg)"></i></div>
@@ -723,7 +741,6 @@ body{
         <button class="mt-3 bg-white/10 text-white text-[9px] px-5 py-1 rounded-full hover:bg-white/20 transition" onclick="closeOverlays()">End Route</button>
       </div>
 
-      <!-- Guardian Pet -->
       <div class="overlay-screen" id="overlay-guardian" style="background:linear-gradient(160deg,#1e1040,#0e4f6e)">
         <div class="pet-body">
           <div class="pet-ear l"></div><div class="pet-ear r"></div>
@@ -739,7 +756,6 @@ body{
         <button class="mt-3 bg-white/10 text-white text-[8px] px-4 py-1 rounded-full" onclick="closeOverlays()">Close</button>
       </div>
 
-      <!-- Box Breathing -->
       <div class="overlay-screen" id="overlay-breathing" style="background:#050520">
         <div class="breath-circle"><i class="fa-solid fa-wind text-white text-xl"></i></div>
         <div class="text-[10px] text-cyan-300 mb-0.5" id="breath-phase">Inhale slowly…</div>
@@ -748,7 +764,6 @@ body{
         <button class="mt-3 bg-white/10 text-white text-[8px] px-4 py-1 rounded-full" onclick="closeOverlays()">Done</button>
       </div>
 
-      <!-- Heartbeat Bridge -->
       <div class="overlay-screen" id="overlay-heartbeat" style="background:#1a0015">
         <div class="hb-heart">💗</div>
         <div class="text-white font-bold mt-1 mb-0.5">Sending your pulse…</div>
@@ -760,7 +775,6 @@ body{
         <button class="mt-3 bg-white/10 text-white text-[8px] px-4 py-1 rounded-full" onclick="closeOverlays()">Cancel</button>
       </div>
 
-      <!-- Crash / Fall Detect -->
       <div class="overlay-screen" id="overlay-crash" style="background:#1a0800">
         <div class="crash-icon">🚨</div>
         <div class="text-2xl font-black text-orange-400 mt-1">FALL DETECTED</div>
@@ -772,7 +786,6 @@ body{
         <div class="text-[8px] text-orange-300 mt-2">Auto-calling 911 in 8s if no response…</div>
       </div>
 
-      <!-- Military SOS -->
       <div class="overlay-screen sos-bg" id="overlay-sos">
         <div class="radar-box"><div class="radar-sweep"></div></div>
         <div class="sos-content">
@@ -784,21 +797,87 @@ body{
         </div>
       </div>
 
-    </div><!-- end watch-viewport -->
-    <div class="glass-glare"></div>
-  </div><!-- end watch-case -->
-</div>
+    </div><div class="glass-glare"></div>
+  </div></div>
 
 <script>
-// ── Clock ──
+// ── Theme Toggle ──
+function toggleTheme() {
+  const phone = document.getElementById('phone');
+  const icon = document.getElementById('theme-icon');
+  
+  phone.classList.toggle('dark');
+  
+  if (phone.classList.contains('dark')) {
+    icon.classList.replace('fa-moon', 'fa-sun');
+  } else {
+    icon.classList.replace('fa-sun', 'fa-moon');
+  }
+}
+
+// ── Init Analog Dial Markers ──
+const dial = document.getElementById('analog-dial');
+if (dial) {
+    for (let i = 0; i < 12; i++) {
+        let m = document.createElement('div');
+        m.className = i % 3 === 0 ? 'analog-marker major' : 'analog-marker';
+        m.style.transform = `rotate(${i * 30}deg) translateY(-120px)`;
+        dial.appendChild(m);
+    }
+}
+
+// ── Clock & Dynamic Greeting & Analog Hands ──
 function updateClock(){
-  const now=new Date();
-  let h=now.getHours(),m=now.getMinutes();
-  document.getElementById('clock').innerText=`${h<10?'0'+h:h}:${m<10?'0'+m:m}`;
+  const now = new Date();
+  let h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  
+  let timeStr = `${h<10?'0'+h:h}:${m<10?'0'+m:m}`;
+  const clockDig = document.getElementById('clock-digital');
+  const clockMed = document.getElementById('clock-med');
+  const clockS0 = document.getElementById('clock');
+  if(clockDig) clockDig.innerText = timeStr;
+  if(clockMed) clockMed.innerText = timeStr;
+  if(clockS0) clockS0.innerText = timeStr;
+  
   const opts={weekday:'short',month:'short',day:'numeric'};
-  document.getElementById('date-lbl').innerText=now.toLocaleDateString('en-US',opts).toUpperCase();
+  const dateStr = now.toLocaleDateString('en-US',opts).toUpperCase();
+  const dateLbl = document.getElementById('date-lbl');
+  if(dateLbl) dateLbl.innerText = dateStr;
+  
+  let greeting = "GOOD NIGHT";
+  if(h >= 5 && h < 12) greeting = "GOOD MORNING";
+  else if (h >= 12 && h < 17) greeting = "GOOD AFTERNOON";
+  else if (h >= 17 && h < 21) greeting = "GOOD EVENING";
+  
+  const gEl = document.getElementById('w-greeting');
+  if(gEl) gEl.innerText = greeting;
+
+  let hHand = document.getElementById('hand-hour');
+  let mHand = document.getElementById('hand-minute');
+  let sHand = document.getElementById('hand-second');
+  if(hHand && mHand && sHand) {
+      let hDeg = (h % 12) * 30 + (m / 2);
+      let mDeg = m * 6;
+      let sDeg = s * 6;
+      hHand.style.transform = `rotate(${hDeg}deg) translateY(-30px)`;
+      mHand.style.transform = `rotate(${mDeg}deg) translateY(-45px)`;
+      sHand.style.transform = `rotate(${sDeg}deg) translateY(-50px)`;
+  }
 }
 setInterval(updateClock,1000);updateClock();
+
+// ── Watch Face Switching ──
+let currentFace = 0;
+const totalFaces = 3;
+function nextWatchFace() {
+    if(dragging || isVerticalSwipe) return;
+    
+    document.querySelectorAll('.face-container').forEach(el => el.classList.remove('active'));
+    currentFace = (currentFace + 1) % totalFaces;
+    document.getElementById('face-' + currentFace).classList.add('active');
+    
+    if(navigator.vibrate) navigator.vibrate(40);
+}
 
 // ── Dots ──
 const NUM_SCREENS=10;
@@ -821,25 +900,80 @@ function updateDots(idx){
   });
 }
 
-// ── Carousel ──
-const carousel=document.getElementById('carousel');
-let curIdx=0,startX=0,dragging=false,curT=0,prevT=0;
+// ── 4-Way Gesture Engine ──
+const carousel = document.getElementById('carousel');
+const controlCenter = document.getElementById('control-center');
+const notifCenter = document.getElementById('notification-center');
+let curIdx=0, startX=0, startY=0, dragging=false, curT=0, prevT=0;
+let isVerticalSwipe = false;
+let verticalTarget = null; 
+
 function setTranslate(){carousel.style.transform=`translateX(${curT}px)`;}
 const vp=document.getElementById('watch-viewport');
-vp.addEventListener('mousedown',e=>{dragging=true;startX=e.pageX;carousel.style.transition='none';});
-vp.addEventListener('mousemove',e=>{if(!dragging)return;curT=prevT+(e.pageX-startX);setTranslate();});
-vp.addEventListener('mouseup',snap);
-vp.addEventListener('mouseleave',()=>{if(dragging)snap();});
-vp.addEventListener('touchstart',e=>{dragging=true;startX=e.touches[0].clientX;carousel.style.transition='none';},{passive:true});
-vp.addEventListener('touchmove',e=>{if(!dragging)return;curT=prevT+(e.touches[0].clientX-startX);setTranslate();},{passive:true});
-vp.addEventListener('touchend',snap);
-function snap(){
-  dragging=false;
-  const moved=curT-prevT;
-  if(moved<-45&&curIdx<NUM_SCREENS-1)curIdx++;
-  if(moved>45&&curIdx>0)curIdx--;
-  carousel.style.transition='transform .32s cubic-bezier(.25,1,.5,1)';
-  curT=curIdx*-294;prevT=curT;setTranslate();updateDots(curIdx);
+
+function handleStart(x, y) {
+    dragging = true; startX = x; startY = y;
+    isVerticalSwipe = false; verticalTarget = null;
+    carousel.style.transition = 'none';
+}
+
+function handleMove(x, y) {
+    if (!dragging) return;
+    let dx = x - startX; let dy = y - startY;
+
+    if (!isVerticalSwipe && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 15) {
+        isVerticalSwipe = true;
+        verticalTarget = dy > 0 ? 'down' : 'up'; 
+    }
+
+    if (!isVerticalSwipe) {
+        curT = prevT + dx;
+        setTranslate();
+    }
+}
+
+function handleEnd(x, y) {
+    if(!dragging) return;
+    dragging = false;
+    if (isVerticalSwipe) {
+        curT = curIdx * -294;
+        setTranslate();
+        
+        let dy = y - startY;
+        if (verticalTarget === 'down' && dy > 40) {
+            notifCenter.classList.add('active');
+        } else if (verticalTarget === 'up' && dy < -40) {
+            controlCenter.classList.add('active');
+        }
+    } else {
+        const moved = curT - prevT;
+        if (moved < -45 && curIdx < NUM_SCREENS - 1) curIdx++;
+        if (moved > 45 && curIdx > 0) curIdx--;
+        carousel.style.transition = 'transform 0.32s cubic-bezier(0.25,1,0.5,1)';
+        curT = curIdx * -294; prevT = curT; setTranslate();
+        updateDots(curIdx);
+    }
+}
+
+vp.addEventListener('mousedown', e => handleStart(e.pageX, e.pageY));
+vp.addEventListener('mousemove', e => handleMove(e.pageX, e.pageY));
+vp.addEventListener('mouseup', e => handleEnd(e.pageX, e.pageY));
+vp.addEventListener('mouseleave', e => handleEnd(e.pageX, e.pageY));
+vp.addEventListener('touchstart', e => handleStart(e.touches[0].clientX, e.touches[0].clientY), {passive:true});
+vp.addEventListener('touchmove', e => handleMove(e.touches[0].clientX, e.touches[0].clientY), {passive:true});
+vp.addEventListener('touchend', e => handleEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY));
+
+controlCenter.addEventListener('click', (e) => {
+    if(e.target === controlCenter || e.target.closest('.fa-arrow-down')) controlCenter.classList.remove('active');
+});
+notifCenter.addEventListener('click', (e) => {
+    if(e.target === notifCenter || e.target.closest('.fa-arrow-up')) notifCenter.classList.remove('active');
+});
+function scrubBrightness(e, el) {
+    const rect = el.getBoundingClientRect();
+    const pct = Math.max(10, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    document.getElementById('brightness-fill').style.width = pct + '%';
+    document.getElementById('watch-viewport').style.filter = `brightness(${50 + (pct / 2)}%)`;
 }
 
 // ── HR ECG Canvas ──
@@ -858,9 +992,12 @@ function drawECG(){
   ecg.shift();
   if(Math.random()<.08){
     const hr=70+Math.floor(Math.random()*6);
-    document.getElementById('watch-hr-text').innerText=hr;
-    document.getElementById('app-hr').innerText=hr;
-    document.getElementById('w-hr-comp').innerText=hr;
+    const hrText = document.getElementById('watch-hr-text');
+    const appHr = document.getElementById('app-hr');
+    const wHrComp = document.getElementById('w-hr-comp');
+    if(hrText) hrText.innerText=hr;
+    if(appHr) appHr.innerText=hr;
+    if(wHrComp) wHrComp.innerText=hr;
   }
   requestAnimationFrame(drawECG);
 }
@@ -868,21 +1005,23 @@ drawECG();
 
 // ── Medical ECG Canvas ──
 const ecgC=document.getElementById('ecg-canvas');
-const ecgCtx=ecgC.getContext('2d');
-let ecg2=Array(129).fill(38);
-function drawECG2(){
-  ecgCtx.clearRect(0,0,ecgC.width,ecgC.height);
-  const g2=ecgCtx.createLinearGradient(0,0,ecgC.width,0);
-  g2.addColorStop(0,'rgba(34,197,94,0)');g2.addColorStop(.2,'#22c55e');g2.addColorStop(1,'#22c55e');
-  ecgCtx.beginPath();ecgCtx.moveTo(0,ecg2[0]);
-  ecg2.forEach((y,i)=>{if(i>0)ecgCtx.lineTo(i*2,y);});
-  ecgCtx.strokeStyle=g2;ecgCtx.lineWidth=1.5;ecgCtx.lineJoin='round';ecgCtx.stroke();
-  if(Math.random()<.04){ecg2.push(28);ecg2.push(8);ecg2.push(18);ecg2.push(72);ecg2.push(38);}
-  else ecg2.push(38+(Math.random()*3-1.5));
-  ecg2.shift();
-  requestAnimationFrame(drawECG2);
+if(ecgC) {
+    const ecgCtx=ecgC.getContext('2d');
+    let ecg2=Array(129).fill(38);
+    function drawECG2(){
+      ecgCtx.clearRect(0,0,ecgC.width,ecgC.height);
+      const g2=ecgCtx.createLinearGradient(0,0,ecgC.width,0);
+      g2.addColorStop(0,'rgba(34,197,94,0)');g2.addColorStop(.2,'#22c55e');g2.addColorStop(1,'#22c55e');
+      ecgCtx.beginPath();ecgCtx.moveTo(0,ecg2[0]);
+      ecg2.forEach((y,i)=>{if(i>0)ecgCtx.lineTo(i*2,y);});
+      ecgCtx.strokeStyle=g2;ecgCtx.lineWidth=1.5;ecgCtx.lineJoin='round';ecgCtx.stroke();
+      if(Math.random()<.04){ecg2.push(28);ecg2.push(8);ecg2.push(18);ecg2.push(72);ecg2.push(38);}
+      else ecg2.push(38+(Math.random()*3-1.5));
+      ecg2.shift();
+      requestAnimationFrame(drawECG2);
+    }
+    drawECG2();
 }
-drawECG2();
 
 // ── Overlays ──
 let isSOS=false;
@@ -898,10 +1037,16 @@ function triggerOverlay(id){
   if(ov)ov.classList.add('active');
   if(id==='heartbeat')startHB();
   if(id==='breathing')startBreathing();
+  
+  if(id==='cardiac' || id==='maternal' || id==='crash') {
+      if(navigator.vibrate)navigator.vibrate([300,100,300,100,300]);
+  }
 }
 function closeOverlays(){
   if(isSOS)return;
   document.querySelectorAll('.overlay-screen').forEach(el=>el.classList.remove('active'));
+  controlCenter.classList.remove('active');
+  notifCenter.classList.remove('active');
   stopBreathing();stopHB();
 }
 function triggerSOS(){
@@ -911,7 +1056,24 @@ function triggerSOS(){
   if(navigator.vibrate)navigator.vibrate([200,80,200,80,600]);
 }
 function cancelSOS(){isSOS=false;closeOverlays();}
-function triggerWatchApp(id){triggerOverlay(id);}
+
+function goToScreen(idx) {
+    if(isSOS)return;
+    closeOverlays();
+    curIdx = idx;
+    curT = curIdx * -294;
+    prevT = curT;
+    carousel.style.transition='transform .32s cubic-bezier(.25,1,.5,1)';
+    setTranslate();
+    updateDots(curIdx);
+}
+
+function triggerWatchApp(id){
+    if (id === 'sleep') { goToScreen(5); return; }
+    if (id === 'stress') { goToScreen(6); return; }
+    if (id === 'gps') { triggerOverlay('gps'); return; }
+    triggerOverlay(id);
+}
 
 // ── Box Breathing ──
 const bPhases=[{text:'Inhale slowly…',dur:4},{text:'Hold…',dur:4},{text:'Exhale slowly…',dur:4},{text:'Hold…',dur:4}];
@@ -935,7 +1097,7 @@ function startHB(){
   const s=document.getElementById('hb-status');
   p.style.transition='none';p.style.width='0%';
   setTimeout(()=>{p.style.transition='width 5s linear';p.style.width='100%';},100);
-  hbT=setTimeout(()=>{s.innerText='💗 Sent to Mom!';},5200);
+  hbT=setTimeout(()=>{s.innerText='💗 Sent!';},5200);
 }
 function stopHB(){clearTimeout(hbT);}
 
@@ -944,21 +1106,44 @@ function setPersona(p){
   const wrap=document.getElementById('watch-wrap');
   wrap.className='watch-assembly persona-'+(p==='sarah'?'rose':p==='leo'?'blue':'violet');
   document.querySelectorAll('[id^="p-"]').forEach(el=>el.classList.toggle('active',el.id==='p-'+p));
+  
   document.getElementById('defense-sarah').classList.toggle('hidden',p!=='sarah');
   document.getElementById('defense-leo').classList.toggle('hidden',p!=='leo');
-  document.getElementById('defense-dev').classList.toggle('hidden',p!=='dev');
-  document.getElementById('btn-guardian').style.display=p==='leo'?'flex':'none';
-  // hide cycle card for non-sarah
-  if(document.getElementById('cycle-card'))document.getElementById('cycle-card').style.display=p==='leo'?'none':'block';
+  document.getElementById('defense-elder').classList.toggle('hidden',p!=='elder');
+  
+  if(document.getElementById('cycle-card'))document.getElementById('cycle-card').style.display=p==='sarah'?'block':'none';
+  if(document.getElementById('btn-guardian'))document.getElementById('btn-guardian').style.display=p==='leo'?'flex':'none';
+  if(document.getElementById('btn-gps'))document.getElementById('btn-gps').style.display=p==='leo'?'flex':'none';
+
+  const aiText = document.getElementById('ai-coach-text');
+  if(aiText) {
+      if (p === 'sarah') aiText.innerHTML = '"You are in your 3rd trimester. Try 5 mins of Box Breathing to ease contractions."';
+      else if (p === 'leo') aiText.innerHTML = '"You walked 8,400 steps today, Leo! Time to wind down for bed."';
+      else if (p === 'elder') aiText.innerHTML = '"ECG indicates normal Sinus Rhythm. Your heart rate is stable at 72 BPM."';
+  }
+
+  if(p === 'elder') {
+      currentFace = 2;
+      document.querySelectorAll('.face-container').forEach(el => el.classList.remove('active'));
+      document.getElementById('face-2').classList.add('active');
+  } else {
+      currentFace = 0;
+      document.querySelectorAll('.face-container').forEach(el => el.classList.remove('active'));
+      document.getElementById('face-0').classList.add('active');
+  }
+
   if(!isSOS)closeOverlays();
   returnHome();
 }
+setPersona('sarah');
 
 // ── Mode Tabs ──
 function switchMode(m){
   ['health','joy','notifs','defense'].forEach(t=>{
-    document.getElementById('panel-'+t).classList.toggle('active',t===m);
-    document.getElementById('tab-'+t).classList.toggle('active',t===m);
+    const p = document.getElementById('panel-'+t);
+    const bt = document.getElementById('tab-'+t);
+    if(p) p.classList.toggle('active',t===m);
+    if(bt) bt.classList.toggle('active',t===m);
   });
 }
 
@@ -970,15 +1155,15 @@ function mediaAction(action){
   if(action==='play'){
     isPlaying=!isPlaying;
     const ic=isPlaying?'fa-circle-pause':'fa-circle-play';
-    wb.className=`fa-solid ${ic} media-btn main`;
-    pb.className=`fa-solid ${ic} cursor-pointer hover:text-slate-800`;
+    if(wb) wb.className=`fa-solid ${ic} media-btn main`;
+    if(pb) pb.className=`fa-solid ${ic} cursor-pointer hover:text-slate-800`;
   }
 }
-function setVolume(){}
 function scrubProgress(e,el){
   const r=el.getBoundingClientRect();
   const pct=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));
-  document.getElementById('watch-progress').style.width=pct+'%';
+  const prog = document.getElementById('watch-progress');
+  if(prog) prog.style.width=pct+'%';
 }
 let mp=38;
 setInterval(()=>{
@@ -996,8 +1181,10 @@ function quickReply(t){
 function findPhone(){showToast('📱 Pinging your phone…');if(navigator.vibrate)navigator.vibrate([400,200,400]);}
 function showToast(msg){
   const t=document.getElementById('toast');
-  t.innerText=msg;t.style.opacity='1';t.style.pointerEvents='none';
-  setTimeout(()=>{t.style.opacity='0';},2800);
+  if(t) {
+    t.innerText=msg;t.style.opacity='1';t.style.pointerEvents='none';
+    setTimeout(()=>{t.style.opacity='0';},2800);
+  }
 }
 </script>
 </body>
